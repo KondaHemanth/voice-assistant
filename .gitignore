@@ -1,1 +1,6 @@
-__pycache__
+node_modules/
+dist/
+.venv/
+*.wav
+backend/audio_cache/
+__pycache__/
