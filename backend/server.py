@@ -41,10 +41,6 @@ AUDIO_DIR.mkdir(exist_ok=True)
 _cancel_event = threading.Event()
 
 
-def search_tool(query: str) -> str:
-    return f"Search results for '{query}'"
-
-
 @app.on_event("startup")
 async def startup():
     global whisper, pipeline, ollama, registry, tool_names, mcp_client
@@ -57,9 +53,6 @@ async def startup():
     mcp_client.start()
 
     registry = ToolRegistry()
-    registry.register_local(
-        "search_tool", search_tool, "Search for information on the web"
-    )
     try:
         registry.register_mcp_tools(mcp_client)
     except Exception as e:

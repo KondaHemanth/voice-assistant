@@ -8,10 +8,6 @@ from utils.tools.registry import ToolRegistry
 from utils.voice import capture_and_convert_voice_to_text
 
 
-def search_tool(query: str) -> str:
-    return f"Search results for '{query}'"
-
-
 if __name__ == "__main__":
     engine = KokoroEngine()
     engine.set_voice("0.7*am_michael + 0.3*am_onyx")
@@ -21,11 +17,6 @@ if __name__ == "__main__":
     mcp_client.start()
 
     registry = ToolRegistry()
-
-    # Test tool
-    registry.register_local(
-        "search_tool", search_tool, "Search for information on the web"
-    )
 
     try:
         registry.register_mcp_tools(mcp_client)
